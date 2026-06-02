@@ -7,7 +7,8 @@ import {
   crearTarea,
   mostrarFormularioEditarTarea,
   actualizarTarea,
-  eliminarTarea
+  eliminarTarea,
+  mostrarResumen
 } from "../controllers/tareas.controller.js";
 
 const router = Router();
@@ -16,6 +17,8 @@ router.get("/", listarTareas);
 
 router.get("/nueva", mostrarFormularioNuevaTarea);
 router.post("/", crearTarea);
+
+router.get("/resumen", mostrarResumen);
 
 router.get("/:id", verDetalleTarea);
 

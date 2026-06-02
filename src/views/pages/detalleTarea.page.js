@@ -1,5 +1,19 @@
 import { layout } from "../layout.js";
 
+function obtenerBadgeEstado(estado) {
+    if (estado === "pendiente") return "bg-danger";
+    if (estado === "en progreso") return "bg-warning text-dark";
+    if (estado === "completada") return "bg-success";
+    return "bg-secondary";
+}
+
+function obtenerBadgePrioridad(prioridad) {
+    if (prioridad === "alta") return "bg-danger";
+    if (prioridad === "media") return "bg-warning text-dark";
+    if (prioridad === "baja") return "bg-success";
+    return "bg-secondary";
+}
+
 export function detalleTareaPage(tarea) {
     return layout(
         "Detalle de tarea",
@@ -17,11 +31,13 @@ export function detalleTareaPage(tarea) {
                 </p>
 
                 <p>
-                    <strong>Estado:</strong> ${tarea.estado}
+                    <strong>Estado:</strong>
+                    <span class="badge ${obtenerBadgeEstado(tarea.estado)}">${tarea.estado}</span>
                 </p>
 
                 <p>
-                    <strong>Prioridad:</strong> ${tarea.prioridad}
+                    <strong>Prioridad:</strong>
+                    <span class="badge ${obtenerBadgePrioridad(tarea.prioridad)}">Prioridad ${tarea.prioridad}</span>
                 </p>
 
                 <a href="/tareas" class="btn btn-secondary">

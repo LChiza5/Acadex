@@ -14,13 +14,45 @@ function obtenerBadgePrioridad(prioridad) {
     return "bg-secondary";
 }
 
-export function tareasPage(tareas) {
+function obtenerClaseItem(estado) {
+    if (estado === "pendiente") return "list-group-item-danger";
+    if (estado === "en progreso") return "list-group-item-warning";
+    if (estado === "completada") return "list-group-item-success";
+    return "";
+}
+
+export function tareasPage(tareas, mensaje = "") {
     let contenido = `
         <div class="d-flex justify-content-between align-items-center mb-4">
             <h1>Lista de tareas</h1>
-            <a href="/tareas/nueva" class="btn btn-primary">Nueva tarea</a>
+            <a href="/tareas/nueva" class="btn btn-primary"><i class="bi bi-plus-circle"></i> Nueva tarea</a>
         </div>
+    `;
 
+    if (mensaje === "creada") {
+        contenido += `
+        <div class="alert alert-success alert-dismissible" role="alert">
+            ✅ Tarea creada correctamente.
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>
+        `;
+    } else if (mensaje === "actualizada") {
+        contenido += `
+        <div class="alert alert-success alert-dismissible" role="alert">
+            ✅ Tarea actualizada correctamente.
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>
+        `;
+    } else if (mensaje === "eliminada") {
+        contenido += `
+        <div class="alert alert-warning alert-dismissible" role="alert">
+            🗑️ Tarea eliminada.
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>
+        `;
+    }
+
+    contenido += `
         <div class="card mb-4 shadow-sm">
             <div class="card-body">
                 <form method="GET" action="/tareas" class="row g-3 align-items-end">
@@ -50,43 +82,39 @@ export function tareasPage(tareas) {
                 No hay tareas registradas.
             </div>
         `;
-    }
+    } else {
+        contenido += `<ul class="list-group">`;
 
-    tareas.forEach(tarea => {
-        contenido += `
-            <div class="card mb-3 shadow-sm">
-                <div class="card-body">
-                    <h5 class="card-title">${tarea.titulo}</h5>
-
-                    <p class="card-text">${tarea.descripcion}</p>
-
-                    <span class="badge ${obtenerBadgeEstado(tarea.estado)}">
-                        ${tarea.estado}
-                    </span>
-
-                    <span class="badge ${obtenerBadgePrioridad(tarea.prioridad)}">
-                        Prioridad ${tarea.prioridad}
-                    </span>
-
-                    <div class="mt-3">
-                        <a href="/tareas/${tarea.id}" class="btn btn-sm btn-outline-primary">
-                            Ver detalle
+        tareas.forEach(tarea => {
+            contenido += `
+            <li class="list-group-item ${obtenerClaseItem(tarea.estado)}">
+                <div class="d-flex justify-content-between align-items-start flex-wrap gap-2">
+                    <div>
+                        <h6 class="mb-1">${tarea.titulo}</h6>
+                        <p class="mb-2 small">${tarea.descripcion}</p>
+                        <span class="badge ${obtenerBadgeEstado(tarea.estado)} me-1">${tarea.estado}</span>
+                        <span class="badge ${obtenerBadgePrioridad(tarea.prioridad)}">Prioridad ${tarea.prioridad}</span>
+                    </div>
+                    <div class="d-flex gap-1 align-items-center flex-wrap">
+                        <a href="/tareas/${tarea.id}" class="btn btn-sm btn-primary">
+                            <i class="bi bi-eye"></i> Ver
                         </a>
-
-                        <a href="/tareas/${tarea.id}/editar" class="btn btn-sm btn-outline-warning">
-                            Editar
+                        <a href="/tareas/${tarea.id}/editar" class="btn btn-sm btn-warning">
+                            <i class="bi bi-pencil"></i> Editar
                         </a>
-
                         <form action="/tareas/${tarea.id}/eliminar" method="POST" class="d-inline">
-                            <button type="submit" class="btn btn-sm btn-outline-danger">
-                                Eliminar
+                            <button type="submit" class="btn btn-sm btn-danger">
+                                <i class="bi bi-trash"></i> Eliminar
                             </button>
                         </form>
                     </div>
                 </div>
-            </div>
-        `;
-    });
+            </li>
+            `;
+        });
+
+        contenido += `</ul>`;
+    }
 
     return layout("Tareas", contenido);
 }
